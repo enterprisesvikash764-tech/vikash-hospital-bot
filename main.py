@@ -4,8 +4,8 @@ import requests
 
 app = FastAPI()
 
-VERIFY_TOKEN = "vikash_hospital_123"EAAep6WxpEdMBTNUclcCnW5ZB33bA55WHfL4WepYrEsdXZATGmAIsyPvAoqQhpoQD6ZBYEiYP5hDJvHd9P9LmbREDGN47hkUMhObcPXuMoFMyho3BZA3XBt7eZACAwnqDZBbJt109yK5nxdYFxyUoHnvNaKLEm5W9Q8ACzxvKSDuJk1zupyZB8TWR7RjdOcI7ZBR3zlD6gdIGwHo51htP5eazQ603RswVqDoroXQYkCIIIAHWJ08yNvrrCZABJkMCVRApSFUlM1ttZCd4JXN7FB7nhOndIw
-
+VERIFY_TOKEN = "vikash_hospital_123"
+WHATSAPP_TOKEN = "EAAep6WxpEdMBTNUclcCnW5ZB33bA55WHfL4WepYrEsdXZATGmAIsyPvAoqQhpoQD6ZBYEiYP5hDJvHd9P9LmbREDGN47hkUMhObcPXuMoFMyho3BZA3XBt7eZACAwnqDZBbJt109yK5nxdYFxyUoHnvNaKLEm5W9Q8ACzxvKSDuJk1zupyZB8TWR7RjdOcI7ZBR3zlD6gdIGwHo51htP5eazQ603RswVqDoroXQYkCIIIAHWJ08yNvrrCZABJkMCVRApSFUlM1ttZCd4JXN7FB7nhOndIw"
 PHONE_NUMBER_ID = "1555744104278496"
 
 @app.get("/")
@@ -62,3 +62,4 @@ def send_welcome_buttons(to_number):
     }
     res = requests.post(api_url, json=payload, headers=headers)
     print("Meta Response:", res.status_code, res.text)
+
