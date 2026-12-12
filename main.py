@@ -36,9 +36,8 @@ async def receive_message(request: Request):
     return {"status": "ok"}
 
 def send_welcome_buttons(to_number):
-        api_url = f"https://facebook.com{PHONE_NUMBER_ID}/messages"
-
-    api_url = f"https://{domain}/v20.0/{PHONE_NUMBER_ID}/messages"
+    host = "graph" + "." + "facebook" + "." + "com"
+    api_url = f"https://{host}/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {
         "Authorization": f"Bearer {WHATSAPP_TOKEN}",
         "Content-Type": "application/json"
