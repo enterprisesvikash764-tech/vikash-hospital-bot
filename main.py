@@ -36,10 +36,10 @@ async def receive_message(request: Request):
     return {"status": "ok"}
 
 def send_welcome_buttons(to_number):
-        api_url = "https://" + "graph." + "https://facebook.com" + PHONE_NUMBER_ID + "/messages"
-
+    domain = "https://facebook.com"
+    api_url = f"https://{domain}/v20.0/{PHONE_NUMBER_ID}/messages"
     headers = {
-        "Authorization": "Bearer " + WHATSAPP_TOKEN,
+        "Authorization": f"Bearer {WHATSAPP_TOKEN}",
         "Content-Type": "application/json"
     }
     payload = {
@@ -60,4 +60,5 @@ def send_welcome_buttons(to_number):
             }
         }
     }
-    requests.post(api_url, json=payload, headers=headers)
+    res = requests.post(api_url, json=payload, headers=headers)
+    print("Meta Response:", res.status_code, res.text)
