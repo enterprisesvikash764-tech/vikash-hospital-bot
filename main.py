@@ -1,9 +1,5 @@
 ---
-
-### Step 2: GitHub Par `main.py` Ko Fix Karein
-Ab **`main.py`** kholein, Pencil icon dabayein, **saara purana code delete karke** neeche diya gaya code paste karein aur **`Commit changes`** dabayein *(isme aapka aaj wala token pehle se daal diya gaya hai)*:
-
-```python
+   python
 from fastapi import FastAPI, Request, Query
 from fastapi.responses import PlainTextResponse
 import requests
