@@ -1,3 +1,7 @@
+---
+
+### Step 2: GitHub Par `main.py` Ko Fix Karein
+Ab **`main.py`** kholein, Pencil icon dabayein, **saara purana code delete karke** neeche diya gaya code paste karein aur **`Commit changes`** dabayein *(isme aapka aaj wala token pehle se daal diya gaya hai)*:
 
 ```python
 from fastapi import FastAPI, Request, Query
@@ -9,7 +13,7 @@ from faq_data import FAQ_LIST
 app = FastAPI()
 
 VERIFY_TOKEN = "vikash_hospital_123"
-WHATSAPP_TOKEN = EAAep6WxpEdMBTGzNmix7CNIQvV5IpQ56IeopUrypvy1OjrZAXVOCdC9xcxU199VkBlyT1jsgo51mBMHjJAdhn1ZAfIPRrquxFoIM9cpZAZBFDNoLcytduOVJVgoxEWED0IH7o4B4mSQPXlCZAOHEQZCZCJLIVpPpfdxbhsx0uVZCZCDXgUuINvegijIEjYWffMLg62Pv37qqX9TSOkw1l4B7UGTQ23oCZB5YjwQL5ZBtYZBbLRb5PzItTfz4cDee4yGv7bQhZAAyHKMwXu9ZBiBksFVzaLK3zzCwZDZD
+WHATSAPP_TOKEN = "EAAep6WxpEdMBTGzNmix7CNIQvV5IpQ56IeopUrypvy1OjrZAXVOCdC9xcxU199VkBlyT1jsgo51mBMHjJAdhn1ZAfIPRrquxFoIM9cpZAZBFDNoLcytduOVJVgoxEWED0IH7o4B4mSQPXlCZAOHEQZCZCJLIVpPpfdxbhsx0uVZCZCDXgUuINvegijIEjYWffMLg62Pv37qqX9TSOkw1l4B7UGTQ23oCZB5YjwQL5ZBtYZBbLRb5PzItTfz4cDee4yGv7bQhZAAyHKMwXu9ZBiBksFVzaLK3zzCwZDZD"
 PHONE_NUMBER_ID = "1555744104278496"
 
 @app.get("/")
