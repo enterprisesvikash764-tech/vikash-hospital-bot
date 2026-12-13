@@ -27,28 +27,28 @@ def verify_webhook(
 async def receive_message(request: Request):
     data = await request.json()
     try:
-        entries = data.get("entry") or []
+        entries = data.get("entry") or list()
         if entries:
-            changes = entries[0].get("changes") or []
+            changes = entries[0].get("changes") or list()
             if changes:
-                value = changes[0].get("value") or {}
-                messages = value.get("messages") or []
+                value = changes[0].get("value") or dict()
+                messages = value.get("messages") or list()
                 if messages:
                     msg = messages[0]
                     sender = msg.get("from")
                     msg_type = msg.get("type")
 
                     if msg_type == "interactive":
-                        inter = msg.get("interactive") or {}
+                        inter = msg.get("interactive") or dict()
                         inter_type = inter.get("type")
                         if inter_type == "list_reply":
-                            selected_id = (inter.get("list_reply") or {}).get("id", "")
+                            selected_id = (inter.get("list_reply") or dict()).get("id", "")
                             if selected_id.startswith("cat_"):
                                 send_questions_list(sender, selected_id)
                             elif selected_id.startswith("q"):
                                 send_exact_answer(sender, selected_id)
                         elif inter_type == "button_reply":
-                            btn_id = (inter.get("button_reply") or {}).get("id", "")
+                            btn_id = (inter.get("button_reply") or dict()).get("id", "")
                             if btn_id == "btn_menu":
                                 send_main_categories(sender)
                             elif btn_id == "btn_appt":
