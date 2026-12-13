@@ -1,9 +1,3 @@
----
-
-### Step 2: GitHub Par `main.py` Ko Update Karein
-Ab **`main.py`** kholein, Pencil icon dabayein, saara purana code delete karein, aur is box ke upar **Copy icon** dabakar paste karein aur **`Commit changes`** daba dein:
-
-```python
 from fastapi import FastAPI, Request, Query
 from fastapi.responses import PlainTextResponse
 import requests
@@ -33,28 +27,28 @@ def verify_webhook(
 async def receive_message(request: Request):
     data = await request.json()
     try:
-        entries = data.get("entry", [])
+        entries = data.get("entry") or []
         if entries:
-            changes = entries[0].get("changes", [])
+            changes = entries[0].get("changes") or []
             if changes:
-                value = changes[0].get("value", {})
-                messages = value.get("messages", [])
+                value = changes[0].get("value") or {}
+                messages = value.get("messages") or []
                 if messages:
                     msg = messages[0]
                     sender = msg.get("from")
                     msg_type = msg.get("type")
 
                     if msg_type == "interactive":
-                        inter = msg.get("interactive", {})
+                        inter = msg.get("interactive") or {}
                         inter_type = inter.get("type")
                         if inter_type == "list_reply":
-                            selected_id = inter.get("list_reply", {}).get("id", "")
+                            selected_id = (inter.get("list_reply") or {}).get("id", "")
                             if selected_id.startswith("cat_"):
                                 send_questions_list(sender, selected_id)
                             elif selected_id.startswith("q"):
                                 send_exact_answer(sender, selected_id)
                         elif inter_type == "button_reply":
-                            btn_id = inter.get("button_reply", {}).get("id", "")
+                            btn_id = (inter.get("button_reply") or {}).get("id", "")
                             if btn_id == "btn_menu":
                                 send_main_categories(sender)
                             elif btn_id == "btn_appt":
@@ -73,7 +67,7 @@ def send_whatsapp_api(payload):
     print("API Response:", res.status_code, res.text)
 
 def send_main_categories(to_number):
-    rows = []
+    rows = list()
     for cat_id, cat_data in CATEGORIES.items():
         rows.append({
             "id": cat_id,
@@ -101,7 +95,7 @@ def send_questions_list(to_number, cat_id):
     cat = CATEGORIES.get(cat_id)
     if not cat:
         return send_main_categories(to_number)
-    rows = []
+    rows = list()
     for q in cat["questions"]:
         rows.append({
             "id": q["id"],
