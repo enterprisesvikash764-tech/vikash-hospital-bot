@@ -28,12 +28,12 @@ async def receive_message(request: Request):
     data = await request.json()
     try:
         entries = data.get("entry") or list()
-        if entries:
+        if len(entries) > 0:
             changes = entries[0].get("changes") or list()
-            if changes:
+            if len(changes) > 0:
                 value = changes[0].get("value") or dict()
                 messages = value.get("messages") or list()
-                if messages:
+                if len(messages) > 0:
                     msg = messages[0]
                     sender = msg.get("from")
                     msg_type = msg.get("type")
