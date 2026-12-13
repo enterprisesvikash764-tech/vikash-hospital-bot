@@ -32,6 +32,30 @@ CATEGORIES = {
         ]
     },
     "cat_3": {
+                "title": "3. Lab Tests & Reports",
+        "desc": "Fasting test, home collection, MRI, ECG",
+        "questions": [
+            {"id": "q21", "short": "21. Khali pet test?", "full_q": "Blood test karwane ke liye kya khali pet (fasting) aana zaroori hai?", "a": "Fasting sugar, lipid profile aur kuch thyroid tests ke liye 8-10 ghante khali pet rehna zaroori hai; baaki tests kabhi bhi ho sakte hain."},
+            {"id": "q22", "short": "22. Ghar se sample?", "full_q": "Kya ghar se blood sample collect karne ki suvidha hai?", "a": "Ji haan, subah 7:00 se 11:00 baje ke beech hamare technician ghar aakar sample le jate hain; reception par address note karwayein."},
+            {"id": "q23", "short": "23. Ultrasound taiyari?", "full_q": "Ultrasound karwane se pehle kya taiyari karni hoti hai?", "a": "Pet ke ultrasound ke liye 3-4 glass paani peena zaroori hota hai taaki bladder bhara rahe; baaki scans ke liye technician batate hain."},
+            {"id": "q24", "short": "24. MRI/CT Scan report?", "full_q": "Kya MRI aur CT Scan ki report usi din mil jati hai?", "a": "Urgent cases mein report 2-3 ghante mein aur normal cases mein report usi din shaam tak taiyar ho jati hai."},
+            {"id": "q25", "short": "25. Report kho jaye?", "full_q": "Agar hamari test report kho jaye toh kya duplicate copy mil sakti hai?", "a": "Ji haan, apna registered mobile number ya UHID batakar lab counter se dobara printout le sakte hain ya PDF mangwa sakte hain."},
+            {"id": "q26", "short": "26. Bahar ki parchi?", "full_q": "Kya bahar ke doctor ka likha hua test bhi yahan ho jayega?", "a": "Ji haan, kisi bhi doctor ka prescription dikhakar hamari lab mein sabhi blood tests aur scans karwa sakte hain."},
+            {"id": "q27", "short": "27. Full body checkup?", "full_q": "Full body health checkup packages ki kya jaankari hai?", "a": "Hamare paas Basic, Executive aur Senior Citizen health checkup packages hain, jo ₹1,500 se shuru hote hain."},
+            {"id": "q28", "short": "28. ECG aur 2D Echo?", "full_q": "Kya ECG aur 2D Echo test ki suvidha yahan hai?", "a": "Ji haan, ECG 24 ghante ground floor par hota hai aur 2D Echo/TMT Cardiology department mein subah 9:00 se shaam 6:00 baje tak hota hai."},
+            {"id": "q29", "short": "29. Bachon ka sample?", "full_q": "Bachon ke blood sample lene ke liye kya alag trained staff hai?", "a": "Ji haan, lab mein pediatric phlebotomist maujood hain taaki bache ko kam se kam takleef ho."},
+            {"id": "q30", "short": "30. Report dikhane fees?", "full_q": "Report dikhane ke liye kya dubara OPD fees deni padegi?", "a": "Agar aap consultation ke 5 se 7 din ke andar report dikhane aate hain, toh follow-up bilkul free hota hai."}
+        ]
+    },
+    "cat_4": {
+        "title": "4. Admission & Billing",
+        "desc": "Admit documents, advance, discharge, pharmacy",
+        "questions": [
+            {"id": "q31", "short": "31. Admit documents?", "full_q": "Patient ko admit karne ke liye kaun-kaun se documents chahiye?", "a": "Patient ka Aadhaar card, attendant ka ID proof, doctor ka admission note aur agar insurance hai toh insurance card chahiye."},
+            {"id": "q32", "short": "32. Admission advance?", "full_q": "Admission ke waqt kitna advance jama karna padta hai?", "a": "Normal ward ke liye ₹5,000 se ₹10,000 aur ICU ya surgery case ke liye treatment estimate ke hisab se advance jama hota hai."},
+            {"id": "q33", "short": "33. Surgery kharcha?", "full_q": "Surgery ya operation ka total kharcha pehle pata chal sakta hai?", "a": "Ji haan, doctor ke checkup ke baad billing counter se ek written cost estimate mil jayega."},
+            {"id": "q34", "short": "34. Payment modes?", "full_q": "Billing mein kaun-kaun se payment modes accept kiye jate hain?", "a": "Aap Cash, UPI (Google Pay/PhonePe), Debit/Credit Card aur NEFT/RTGS ke zariye payment kar sakte hain."},
+
                     {"id": "q35", "short": "35. Discharge time?", "full_q": "Discharge process mein kitna samay lagta hai?", "a": "Final discharge note ke baad file clearing aur billing mein 1.5 se 2 ghante lagte hain; insurance cases mein thoda zyada samay lag sakta hai."},
             {"id": "q36", "short": "36. Ambulance suvidha?", "full_q": "Kya discharge ke baad ghar le jane ke liye ambulance mil sakti hai?", "a": "Ji haan, normal aur ventilator-equipped (ACLS) ambulances 24 ghante available hain, jinke charges distance ke hisab se lagte hain."},
             {"id": "q37", "short": "37. Medical store?", "full_q": "Kya hospital ke andar hi medical store (pharmacy) hai?", "a": "Ji haan, ground floor par 24x7 pharmacy hai, jahan sabhi zaroori dawaiyan aur surgical items mil jate hain."},
