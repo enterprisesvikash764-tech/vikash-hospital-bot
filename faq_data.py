@@ -52,4 +52,4 @@ CATEGORIES = {
         "desc": "Admit documents, advance, discharge, pharmacy",
         "questions": [
             {"id": "q31", "short": "31. Admit documents?", "full_q": "Patient ko admit karne ke liye kaun-kaun se documents chahiye?", "a": "Patient ka Aadhaar card (ya koi government ID), attendant ka ID proof, doctor ka admission note aur agar insurance hai toh insurance card chahiye."},
-            {"id": "q32", "short": "32. Admission advance?", "full_q": "Admission ke waqt kitna advance jama karna padta hai?", "a": "Normal ward ke liye lagbhag ₹5,000 se ₹10,000 aur ICU ya surgery case ke liye treatment estimate ke hisab se advance jama hota hai."}
+            {"id": "q32", "short": "32. Admission advance?", "full_q": "Admission ke waqt kitna advance jama karna padta hai?", "a": "Normal ward ke liye lagbhag ₹5,000 se ₹10,000 aur ICU ya surgery case ke liye treatment estimate ke hisab se advance jama hota hai."},
