@@ -1,5 +1,3 @@
----
-   python
 from fastapi import FastAPI, Request, Query
 from fastapi.responses import PlainTextResponse
 import requests
