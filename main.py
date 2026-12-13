@@ -5,7 +5,7 @@ import requests
 app = FastAPI()
 
 VERIFY_TOKEN = "vikash_hospital_123"
-WHATSAPP_TOKEN = "EAAep6WxpEdMBTNUclcCnW5ZB33bA55WHfL4WepYrEsdXZATGmAIsyPvAoqQhpoQD6ZBYEiYP5hDJvHd9P9LmbREDGN47hkUMhObcPXuMoFMyho3BZA3XBt7eZACAwnqDZBbJt109yK5nxdYFxyUoHnvNaKLEm5W9Q8ACzxvKSDuJk1zupyZB8TWR7RjdOcI7ZBR3zlD6gdIGwHo51htP5eazQ603RswVqDoroXQYkCIIIAHWJ08yNvrrCZABJkMCVRApSFUlM1ttZCd4JXN7FB7nhOndIw"
+WHATSAPP_TOKEN = "EAAep6WxpEdMBTGzNmix7CNIQvV5IpQ56IeopUrypvy1OjrZAXVOCdC9xcxU199VkBlyT1jsgo51mBMHjJAdhn1ZAfIPRrquxFoIM9cpZAZBFDNoLcytduOVJVgoxEWED0IH7o4B4mSQPXlCZAOHEQZCZCJLIVpPpfdxbhsx0uVZCZCDXgUuINvegijIEjYWffMLg62Pv37qqX9TSOkw1l4B7UGTQ23oCZB5YjwQL5ZBtYZBbLRb5PzItTfz4cDee4yGv7bQhZAAyHKMwXu9ZBiBksFVzaLK3zzCwZDZD"
 PHONE_NUMBER_ID = "1555744104278496"
 
 @app.get("/")
@@ -25,6 +25,7 @@ def verify_webhook(
 @app.post("/webhook")
 async def receive_message(request: Request):
     data = await request.json()
+    print("INCOMING WEBHOOK DATA:", data)
     try:
         entry = data["entry"][0]["changes"][0]["value"]
         if "messages" in entry:
@@ -62,4 +63,3 @@ def send_welcome_buttons(to_number):
     }
     res = requests.post(api_url, json=payload, headers=headers)
     print("Meta Response:", res.status_code, res.text)
-
