@@ -48,27 +48,32 @@ def find_best_answer(user_text: str) -> str:
 async def receive_message(request: Request):
     data = await request.json()
     try:
-        entry = data["entry"][0]["changes"][0]["value"]
-        if "messages" in entry:
-            msg = entry["messages"][0]
-            sender = msg["from"]
-            msg_type = msg.get("type")
+        entries = data.get("entry", [])
+        if entries:
+            changes = entries[0].get("changes", [])
+            if changes:
+                value = changes[0].get("value", {})
+                messages = value.get("messages", [])
+                if messages:
+                    msg = messages[0]
+                    sender = msg.get("from")
+                    msg_type = msg.get("type")
 
-            if msg_type == "interactive":
-                btn_id = msg["interactive"]["button_reply"]["id"]
-                if btn_id == "btn_opd":
-                    send_text(sender, "🕒 *OPD Timings:*\nSubah: 9:00 AM - 2:00 PM\nShaam: 5:00 PM - 8:00 PM\n(Emergency 24x7 khuli rehti hai)")
-                elif btn_id == "btn_appt":
-                    send_text(sender, "📅 *Book Appointment:*\nAppointment book karne ke liye kripya apna *Naam, Umar, aur Doctor/Department* likh kar bhejein. Hamari team turant slot confirm karegi.")
-                elif btn_id == "btn_loc":
-                    send_text(sender, "📍 *Vikash Hospital Location:*\nMain Road, Near City Center.\nHelpdesk: +91-8278906409")
-            elif msg_type == "text":
-                text = msg["text"]["body"].strip().lower()
-                if text in ["hi", "hello", "namaste", "hlo", "menu", "start"]:
-                    send_welcome_buttons(sender)
-                else:
-                    reply = find_best_answer(text)
-                    send_text(sender, reply)
+                    if msg_type == "interactive":
+                        btn_id = msg.get("interactive", {}).get("button_reply", {}).get("id")
+                        if btn_id == "btn_opd":
+                            send_text(sender, "🕒 *OPD Timings:*\nSubah: 9:00 AM - 2:00 PM\nShaam: 5:00 PM - 8:00 PM\n(Emergency 24x7 khuli rehti hai)")
+                        elif btn_id == "btn_appt":
+                            send_text(sender, "📅 *Book Appointment:*\nAppointment book karne ke liye kripya apna *Naam, Umar, aur Doctor/Department* likh kar bhejein. Hamari team turant slot confirm karegi.")
+                        elif btn_id == "btn_loc":
+                            send_text(sender, "📍 *Vikash Hospital Location:*\nMain Road, Near City Center.\nHelpdesk: +91-8278906409")
+                    elif msg_type == "text":
+                        text = msg.get("text", {}).get("body", "").strip().lower()
+                        if text in ["hi", "hello", "namaste", "hlo", "menu", "start"]:
+                            send_welcome_buttons(sender)
+                        else:
+                            reply = find_best_answer(text)
+                            send_text(sender, reply)
     except Exception as e:
         print("Error:", e)
     return {"status": "ok"}
@@ -78,7 +83,8 @@ def send_text(to_number, text_body):
     api_url = f"https://{host}/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
     payload = {"messaging_product": "whatsapp", "to": to_number, "type": "text", "text": {"body": text_body}}
-    requests.post(api_url, json=payload, headers=headers)
+    res = requests.post(api_url, json=payload, headers=headers)
+    print("Text Sent:", res.status_code, res.text)
 
 def send_welcome_buttons(to_number):
     host = "graph" + "." + "facebook" + "." + "com"
@@ -100,4 +106,5 @@ def send_welcome_buttons(to_number):
             }
         }
     }
-    requests.post(api_url, json=payload, headers=headers)
+    res = requests.post(api_url, json=payload, headers=headers)
+    print("Buttons Sent:", res.status_code, res.text)
