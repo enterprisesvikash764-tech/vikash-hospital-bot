@@ -47,4 +47,6 @@ FAQ_LIST = [
     {"q": "canteen cafeteria khane peene", "a": "Ji haan, basement/ground floor par hygienic cafeteria hai, jo subah 7:00 baje se raat 10:00 baje tak khula rehta hai."},
     {"q": "gaadi bike parking", "a": "Hospital ke basement aur front area mein patients aur visitors ke liye safe parking space available hai."},
     {"q": "medical certificate fitness birth death certificate", "a": "Ji haan, doctor ke checkup ke baad reception se official medical leave, fitness ya birth/death certificate issue kiya jata hai."},
-    {"q": "shikayat complaint feedback pro", "a": "Aap ground floor par Patient Relationship Manager (PRO) se mil sakte hain ya suggestion box aur feedback QR code ke zariye apni baat darj karwa sakte hain."},
+    {"q": "shikayat complaint feedback pro", "a": "Aap ground floor par Patient Relationship Manager (PRO) se mil sakte hain ya suggestion box aur feedback QR code ke zariye apni baat darj karwa sakte hain."},    {"q": "atm drinking water washroom", "a": "Ji haan, har floor par RO drinking water aur clean washrooms hain, aur main gate ke paas 24-hour ATM machine lagi hui hai."}
+]
+
