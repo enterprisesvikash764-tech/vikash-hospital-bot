@@ -32,7 +32,32 @@ CATEGORIES = {
         ]
     },
     "cat_3": {
-        "title": "3. Lab Tests & Reports",
+                    {"id": "q35", "short": "35. Discharge time?", "full_q": "Discharge process mein kitna samay lagta hai?", "a": "Final discharge note ke baad file clearing aur billing mein 1.5 se 2 ghante lagte hain; insurance cases mein thoda zyada samay lag sakta hai."},
+            {"id": "q36", "short": "36. Ambulance suvidha?", "full_q": "Kya discharge ke baad ghar le jane ke liye ambulance mil sakti hai?", "a": "Ji haan, normal aur ventilator-equipped (ACLS) ambulances 24 ghante available hain, jinke charges distance ke hisab se lagte hain."},
+            {"id": "q37", "short": "37. Medical store?", "full_q": "Kya hospital ke andar hi medical store (pharmacy) hai?", "a": "Ji haan, ground floor par 24x7 pharmacy hai, jahan sabhi zaroori dawaiyan aur surgical items mil jate hain."},
+            {"id": "q38", "short": "38. Dawai discount?", "full_q": "Kya pharmacy se dawaiyon par koi discount milta hai?", "a": "Ji haan, OPD aur IPD patients ko hospital pharmacy se dawaiyan lene par 10% se 15% tak discount milta hai."},
+            {"id": "q39", "short": "39. Room attendant?", "full_q": "Patient ke saath room mein kitne attendant ruk sakte hain?", "a": "Private aur Semi-Private room mein ek attendant ke rukne ki suvidha hoti hai; General ward mein sirf visiting hours mein milne ki anumati hai."},
+            {"id": "q40", "short": "40. Patient ka khana?", "full_q": "Kya hospital ki taraf se patient ko khana (diet) milta hai?", "a": "Ji haan, admit patients ko dietician ki salah ke mutabik subah ka nashta, lunch, shaam ki chai aur dinner room mein hi diya jata hai."}
+        ]
+    },
+    "cat_5": {
+        "title": "5. Maternity, ICU & Other",
+        "desc": "Delivery, NICU, Blood Bank, Canteen, Parking",
+        "questions": [
+            {"id": "q41", "short": "41. Delivery packages?", "full_q": "Delivery (Maternity) packages mein kya-kya cover hota hai?", "a": "Normal aur C-Section delivery packages mein room rent, doctor fees, OT charges, maa aur bache ki basic checkup aur nursing care shamil hai."},
+            {"id": "q42", "short": "42. NICU suvidha?", "full_q": "Kya yahan naye janme bachon ke liye NICU ki suvidha hai?", "a": "Ji haan, hospital mein Level-3 NICU aur ventilator support 24 ghante available hai."},
+            {"id": "q43", "short": "43. Emergency ilaj?", "full_q": "Emergency mein accident ya heart attack ka mareez aaye toh kya turant ilaj shuru hota hai?", "a": "Ji haan, emergency cases mein bina kisi paperwork ya advance ka intezar kiye pehle life-saving treatment shuru kiya jata hai."},
+            {"id": "q44", "short": "44. Blood Bank?", "full_q": "Kya yahan Blood Bank ki suvidha hai?", "a": "Ji haan, in-house Blood Bank 24 ghante khula rehta hai, jahan sabhi blood groups, platelets aur plasma available rehte hain."},
+            {"id": "q45", "short": "45. Wheelchair/Stretcher?", "full_q": "Kya hospital mein wheelchair aur stretcher aasani se mil jate hain?", "a": "Ji haan, main entrance aur emergency gate par 24 ghante wheelchairs, stretchers aur ward boys maujood rehte hain."},
+            {"id": "q46", "short": "46. Canteen/Cafeteria?", "full_q": "Kya yahan canteen ya attendants ke khane-peene ki jagah hai?", "a": "Ji haan, basement/ground floor par hygienic cafeteria hai, jo subah 7:00 se raat 10:00 baje tak khula rehta hai."},
+            {"id": "q47", "short": "47. Parking suvidha?", "full_q": "Gaadi ya bike park karne ke liye parking ki kya suvidha hai?", "a": "Hospital ke basement aur front area mein patients aur visitors ke liye safe parking space available hai."},
+            {"id": "q48", "short": "48. Medical certificate?", "full_q": "Kya medical certificate ya fitness certificate yahan se ban sakta hai?", "a": "Ji haan, doctor ke checkup ke baad reception se official medical leave, fitness ya birth/death certificate issue kiya jata hai."},
+            {"id": "q49", "short": "49. Shikayat/Complaint?", "full_q": "Agar kisi staff ya service se koi shikayat ho toh kahan batayein?", "a": "Aap ground floor par Patient Relationship Manager (PRO) se mil sakte hain ya suggestion box/feedback QR code se apni baat darj karwa sakte hain."},
+            {"id": "q50", "short": "50. ATM & Water?", "full_q": "Kya hospital mein ATM aur drinking water/washroom ki suvidha hai?", "a": "Ji haan, har floor par RO drinking water aur clean washrooms hain, aur main gate ke paas 24-hour ATM machine lagi hui hai."}
+        ]
+    }
+}
+
         "desc": "Fasting test, home collection, MRI, ECG",
         "questions": [
             {"id": "q21", "short": "21. Khali pet test?", "full_q": "Blood test karwane ke liye kya khali pet (fasting) aana zaroori hai?", "a": "Fasting sugar, lipid profile aur kuch thyroid tests ke liye 8-10 ghante khali pet rehna zaroori hai; baaki tests kabhi bhi ho sakte hain."},
