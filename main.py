@@ -1,8 +1,13 @@
+---
+
+### Step 2: GitHub Par `main.py` Ko Update Karein
+Ab **`main.py`** kholein, Pencil icon dabayein, saara purana code delete karein, aur is box ke upar **Copy icon** dabakar paste karein aur **`Commit changes`** daba dein:
+
+```python
 from fastapi import FastAPI, Request, Query
 from fastapi.responses import PlainTextResponse
 import requests
-import difflib
-from faq_data import FAQ_LIST
+from faq_data import CATEGORIES
 
 app = FastAPI()
 
@@ -12,7 +17,7 @@ PHONE_NUMBER_ID = "1555744104278496"
 
 @app.get("/")
 def home():
-    return {"status": "Vikash Hospital Bot with 50 FAQs is Live!"}
+    return {"status": "Vikash Hospital Clickable 50 Q&A Menu is Live!"}
 
 @app.get("/webhook")
 def verify_webhook(
@@ -23,26 +28,6 @@ def verify_webhook(
     if mode == "subscribe" and token == VERIFY_TOKEN:
         return PlainTextResponse(content=challenge, status_code=200)
     return PlainTextResponse(content="Verification failed", status_code=403)
-
-def find_best_answer(user_text: str) -> str:
-    query = user_text.lower().strip()
-    best_score = 0.0
-    best_answer = None
-    query_words = set(query.split())
-
-    for item in FAQ_LIST:
-        q_words = set(item["q"].split())
-        common = len(query_words.intersection(q_words))
-        word_score = common / max(len(query_words), 1)
-        seq_score = difflib.SequenceMatcher(None, query, item["q"]).ratio()
-        total_score = (word_score * 0.7) + (seq_score * 0.3)
-        if total_score > best_score:
-            best_score = total_score
-            best_answer = item["a"]
-
-    if best_score >= 0.25 and best_answer:
-        return best_answer
-    return "Maaf kijiye, mujhe is sawal ka exact jawab nahi mila. Kripya apna sawal thoda aur spasht likhein ya neeche diye gaye buttons ka upyog karein."
 
 @app.post("/webhook")
 async def receive_message(request: Request):
@@ -60,51 +45,107 @@ async def receive_message(request: Request):
                     msg_type = msg.get("type")
 
                     if msg_type == "interactive":
-                        btn_id = msg.get("interactive", {}).get("button_reply", {}).get("id")
-                        if btn_id == "btn_opd":
-                            send_text(sender, "🕒 *OPD Timings:*\nSubah: 9:00 AM - 2:00 PM\nShaam: 5:00 PM - 8:00 PM\n(Emergency 24x7 khuli rehti hai)")
-                        elif btn_id == "btn_appt":
-                            send_text(sender, "📅 *Book Appointment:*\nAppointment book karne ke liye kripya apna *Naam, Umar, aur Doctor/Department* likh kar bhejein. Hamari team turant slot confirm karegi.")
-                        elif btn_id == "btn_loc":
-                            send_text(sender, "📍 *Vikash Hospital Location:*\nMain Road, Near City Center.\nHelpdesk: +91-8278906409")
+                        inter = msg.get("interactive", {})
+                        inter_type = inter.get("type")
+                        if inter_type == "list_reply":
+                            selected_id = inter.get("list_reply", {}).get("id", "")
+                            if selected_id.startswith("cat_"):
+                                send_questions_list(sender, selected_id)
+                            elif selected_id.startswith("q"):
+                                send_exact_answer(sender, selected_id)
+                        elif inter_type == "button_reply":
+                            btn_id = inter.get("button_reply", {}).get("id", "")
+                            if btn_id == "btn_menu":
+                                send_main_categories(sender)
+                            elif btn_id == "btn_appt":
+                                send_text_with_menu_btn(sender, "📅 *Book Appointment:*\nAppointment book karne ke liye kripya hamare reception helpline *+91-8278906409* par call karein ya apna *Naam, Umar aur Doctor ka naam* yahan bhejein.")
                     elif msg_type == "text":
-                        text = msg.get("text", {}).get("body", "").strip().lower()
-                        if text in ["hi", "hello", "namaste", "hlo", "menu", "start"]:
-                            send_welcome_buttons(sender)
-                        else:
-                            reply = find_best_answer(text)
-                            send_text(sender, reply)
+                        send_main_categories(sender)
     except Exception as e:
         print("Error:", e)
     return {"status": "ok"}
 
-def send_text(to_number, text_body):
+def send_whatsapp_api(payload):
     host = "graph" + "." + "facebook" + "." + "com"
     api_url = f"https://{host}/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {"messaging_product": "whatsapp", "to": to_number, "type": "text", "text": {"body": text_body}}
     res = requests.post(api_url, json=payload, headers=headers)
-    print("Text Sent:", res.status_code, res.text)
+    print("API Response:", res.status_code, res.text)
 
-def send_welcome_buttons(to_number):
-    host = "graph" + "." + "facebook" + "." + "com"
-    api_url = f"https://{host}/v21.0/{PHONE_NUMBER_ID}/messages"
-    headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
+def send_main_categories(to_number):
+    rows = []
+    for cat_id, cat_data in CATEGORIES.items():
+        rows.append({
+            "id": cat_id,
+            "title": cat_data["title"][:24],
+            "description": cat_data["desc"][:72]
+        })
+    payload = {
+        "messaging_product": "whatsapp",
+        "to": to_number,
+        "type": "interactive",
+        "interactive": {
+            "type": "list",
+            "header": {"type": "text", "text": "Vikash Hospital Helpdesk"},
+            "body": {"text": "Namaste! *Vikash Hospital* mein aapka swagat hai. Jaankari ke liye neeche *View Options* par click karke apni category chunein:"},
+            "footer": {"text": "50 Sawal-Jawab | 24x7 Enquiry"},
+            "action": {
+                "button": "View Options",
+                "sections": [{"title": "Hospital Categories", "rows": rows}]
+            }
+        }
+    }
+    send_whatsapp_api(payload)
+
+def send_questions_list(to_number, cat_id):
+    cat = CATEGORIES.get(cat_id)
+    if not cat:
+        return send_main_categories(to_number)
+    rows = []
+    for q in cat["questions"]:
+        rows.append({
+            "id": q["id"],
+            "title": q["short"][:24],
+            "description": q["full_q"][:72]
+        })
+    payload = {
+        "messaging_product": "whatsapp",
+        "to": to_number,
+        "type": "interactive",
+        "interactive": {
+            "type": "list",
+            "header": {"type": "text", "text": cat["title"][:60]},
+            "body": {"text": "Kripya neeche *Select Question* par click karke apna sawal chunein:"},
+            "action": {
+                "button": "Select Question",
+                "sections": [{"title": "Sawal Chunein", "rows": rows}]
+            }
+        }
+    }
+    send_whatsapp_api(payload)
+
+def send_exact_answer(to_number, q_id):
+    for cat in CATEGORIES.values():
+        for q in cat["questions"]:
+            if q["id"] == q_id:
+                reply_text = f"❓ *{q['full_q']}*\n\n✅ *Jawab:* {q['a']}"
+                return send_text_with_menu_btn(to_number, reply_text)
+    send_main_categories(to_number)
+
+def send_text_with_menu_btn(to_number, text_body):
     payload = {
         "messaging_product": "whatsapp",
         "to": to_number,
         "type": "interactive",
         "interactive": {
             "type": "button",
-            "body": {"text": "Namaste! *Vikash Hospital* mein aapka swagat hai. Kripya option chunein ya apna koi bhi sawal type karein:"},
+            "body": {"text": text_body},
             "action": {
                 "buttons": [
-                    {"type": "reply", "reply": {"id": "btn_opd", "title": "OPD Timings"}},
-                    {"type": "reply", "reply": {"id": "btn_appt", "title": "Book Appointment"}},
-                    {"type": "reply", "reply": {"id": "btn_loc", "title": "Hospital Location"}}
+                    {"type": "reply", "reply": {"id": "btn_menu", "title": "Main Menu"}},
+                    {"type": "reply", "reply": {"id": "btn_appt", "title": "Book Appointment"}}
                 ]
             }
         }
     }
-    res = requests.post(api_url, json=payload, headers=headers)
-    print("Buttons Sent:", res.status_code, res.text)
+    send_whatsapp_api(payload)
